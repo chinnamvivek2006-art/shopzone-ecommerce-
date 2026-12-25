@@ -5,7 +5,7 @@ from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 import tempfile
 
-app = Flask(__name__, instance_path=tempfile.gettempdir())
+app = Flask(__name__, template_folder=".", instance_path=tempfile.gettempdir())
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-ecommerce-key")
 
 local_db = os.path.join(tempfile.gettempdir(), "ecommerce.db")
