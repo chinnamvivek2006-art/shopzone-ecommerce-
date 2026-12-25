@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 mx-auto" style="max-width:420px;">
+    <h3>Login</h3>
+    <p class="small text-muted">Demo Admin: <code>admin@store.com</code> / <code>admin123</code></p>
+    <form method="POST">
+        <div class="mb-3"><label>Email</label><input type="email" name="email" class="form-control" required></div>
+        <div class="mb-3"><label>Password</label><input type="password" name="password" class="form-control" required></div>
+        <button class="btn btn-primary w-100">Login</button>
+    </form>
+</div>
+{% endblock %}

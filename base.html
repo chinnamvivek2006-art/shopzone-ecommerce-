@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - E-Commerce Store</title>
+        <link href="https://jsdelivr.net" rel="stylesheet">
+
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">🛒 ShopZone</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ url_for('index') }}">Store</a>
+            <a class="nav-link" href="{{ url_for('view_cart') }}">Cart ({{ session.get('cart', {})|length }})</a>
+            {% if session.get('user_id') %}
+                <a class="nav-link" href="{{ url_for('my_orders') }}">My Orders</a>
+                {% if session.get('is_admin') %}
+                    <a class="nav-link text-warning fw-bold" href="{{ url_for('admin_dashboard') }}">Admin Panel</a>
+                {% endif %}
+                <a class="nav-link text-danger" href="{{ url_for('logout') }}">Logout ({{ session.get('user_name') }})</a>
+            {% else %}
+                <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show">{{ msg }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

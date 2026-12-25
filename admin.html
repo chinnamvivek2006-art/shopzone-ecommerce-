@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Add New Product</h5>
+            <form action="{{ url_for('add_product') }}" method="POST">
+                <input type="text" name="name" class="form-control mb-2" placeholder="Product Name" required>
+                <input type="number" step="0.01" name="price" class="form-control mb-2" placeholder="Price (₹)" required>
+                <input type="number" name="stock" class="form-control mb-2" placeholder="Stock Quantity" required>
+                <input type="url" name="image_url" class="form-control mb-2" placeholder="Image URL (optional)">
+                <textarea name="description" class="form-control mb-2" placeholder="Description" required></textarea>
+                <button class="btn btn-primary w-100">Add Product</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h5>Manage Orders</h5>
+        <table class="table table-sm table-bordered bg-white mb-4">
+            <thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for o in orders %}
+                <tr>
+                    <td>#{{ o.id }}</td>
+                    <td>{{ o.customer_name }}</td>
+                    <td>{{ o.items_json }}</td>
+                    <td>₹{{ "%.2f"|format(o.total_amount) }}</td>
+                    <td>
+                        <form action="{{ url_for('update_order', order_id=o.id) }}" method="POST" class="d-flex gap-1">
+                            <select name="status" class="form-select form-select-sm">
+                                {% for st in ['Order Placed', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered'] %}
+                                <option value="{{ st }}" {% if o.status == st %}selected{% endif %}>{{ st }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-sm btn-success">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h5>Manage Products</h5>
+        <table class="table table-sm table-bordered bg-white">
+            <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td>{{ p.name }}</td>
+                    <td>₹{{ "%.2f"|format(p.price) }}</td>
+                    <td>{{ p.stock }}</td>
+                    <td><a href="{{ url_for('delete_product', product_id=p.id) }}" class="btn btn-sm btn-danger">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

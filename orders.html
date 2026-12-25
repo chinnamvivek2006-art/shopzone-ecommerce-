@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Order Tracking</h2>
+<table class="table table-striped bg-white mt-3">
+    <thead><tr><th>Order ID</th><th>Items</th><th>Total</th><th>Address</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+        {% for o in orders %}
+        <tr>
+            <td>#{{ o.id }}</td>
+            <td>{{ o.items_json }}</td>
+            <td>₹{{ "%.2f"|format(o.total_amount) }}</td>
+            <td>{{ o.address }}</td>
+            <td><span class="badge bg-info text-dark">{{ o.status }}</span></td>
+            <td>{{ o.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">No orders yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
